@@ -1,0 +1,27 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "The Quiz System is a web-based application that allows teachers or administrators to create and manage quizzes easily, while students can attempt them online within a set time limit. It supports multiple question types like MCQs and True/False, with features such as randomization, timers, and auto-submission. The system automatically evaluates responses and generates instant results, reducing manual effort. Users can track their performance over time, while admins can monitor results and manage quizzes efficiently. This project ensures fairness, accuracy, and accessibility in conducting quizzes.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "author": "Piyush Yadav",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "express-validator": "^7.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "prettier": "^3.6.2"
+  }
+}
