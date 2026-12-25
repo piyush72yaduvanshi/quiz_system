@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -56,13 +56,13 @@ export const QuizAnalyticsPage = () => {
                 <div>
                     <Link
                         to="/studio"
-                        className="mb-1 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600"
+                        className="mb-1 inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-blue-600"
                     >
                         <ArrowLeft className="h-3.5 w-3.5" />
                         Back to Studio
                     </Link>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        {quiz.title} — Analytics
+                    <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+                        {quiz.title} â€” Analytics
                     </h1>
                 </div>
                 <Link to={`/studio/${id}/edit`}>
@@ -86,12 +86,12 @@ export const QuizAnalyticsPage = () => {
                     return (
                         <Card key={item.label} className="p-5">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-medium uppercase text-slate-500">
+                                <span className="text-xs font-medium uppercase text-zinc-500">
                                     {item.label}
                                 </span>
-                                <Icon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                                <Icon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                             </div>
-                            <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+                            <p className="mt-2 text-2xl font-bold text-zinc-900 dark:text-white">
                                 {item.value}
                             </p>
                         </Card>
@@ -101,7 +101,7 @@ export const QuizAnalyticsPage = () => {
 
             <div className="grid gap-6 lg:grid-cols-2">
                 <Card className="p-5">
-                    <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white">
+                    <h2 className="mb-4 text-base font-semibold text-zinc-900 dark:text-white">
                         Score Distribution
                     </h2>
                     <div className="h-64">
@@ -118,21 +118,21 @@ export const QuizAnalyticsPage = () => {
                 </Card>
 
                 <Card className="p-5">
-                    <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white">
+                    <h2 className="mb-4 text-base font-semibold text-zinc-900 dark:text-white">
                         Question Accuracy
                     </h2>
                     <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
                         {questionStats.map((qs) => (
                             <div key={qs.questionId} className="space-y-1">
                                 <div className="flex items-center justify-between text-xs">
-                                    <span className="truncate pr-3 font-medium text-slate-700 dark:text-slate-300">
+                                    <span className="truncate pr-3 font-medium text-zinc-700 dark:text-zinc-300">
                                         Q{qs.index}. {qs.questionText}
                                     </span>
-                                    <span className="shrink-0 font-bold text-slate-900 dark:text-white">
+                                    <span className="shrink-0 font-bold text-zinc-900 dark:text-white">
                                         {qs.accuracy}%
                                     </span>
                                 </div>
-                                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                                <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                                     <div
                                         className={cn(
                                             "h-full rounded-full transition-all",
@@ -153,19 +153,19 @@ export const QuizAnalyticsPage = () => {
 
             {/* Submissions table */}
             <Card className="overflow-hidden">
-                <div className="border-b border-slate-100 px-5 py-4 dark:border-slate-800">
-                    <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                <div className="border-b border-zinc-100 px-5 py-4 dark:border-zinc-800">
+                    <h2 className="text-base font-semibold text-zinc-900 dark:text-white">
                         All Submissions ({submissions.length})
                     </h2>
                 </div>
                 {submissions.length === 0 ? (
-                    <p className="p-8 text-center text-sm text-slate-500">
+                    <p className="p-8 text-center text-sm text-zinc-500">
                         No students have submitted this quiz yet.
                     </p>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
-                            <thead className="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/50">
+                            <thead className="bg-zinc-50 text-xs uppercase text-zinc-500 dark:bg-zinc-800/50">
                                 <tr>
                                     <th className="px-5 py-3">Student</th>
                                     <th className="px-5 py-3">Score</th>
@@ -176,20 +176,20 @@ export const QuizAnalyticsPage = () => {
                                     <th className="px-5 py-3 text-right">Details</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                                 {submissions.map((sub) => (
                                     <tr key={sub._id}>
                                         <td className="px-5 py-3.5">
-                                            <p className="font-semibold text-slate-900 dark:text-white">
+                                            <p className="font-semibold text-zinc-900 dark:text-white">
                                                 {sub.studentName}
                                             </p>
-                                            <p className="text-xs text-slate-500">
+                                            <p className="text-xs text-zinc-500">
                                                 {sub.studentEmail}
                                             </p>
                                         </td>
                                         <td className="px-5 py-3.5 font-bold">
                                             {sub.percentage}%{" "}
-                                            <span className="text-xs font-normal text-slate-500">
+                                            <span className="text-xs font-normal text-zinc-500">
                                                 ({sub.score}/{sub.totalPoints})
                                             </span>
                                         </td>
@@ -204,7 +204,7 @@ export const QuizAnalyticsPage = () => {
                                                 {sub.passed ? "Passed" : "Failed"}
                                             </Badge>
                                         </td>
-                                        <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
+                                        <td className="px-5 py-3.5 text-zinc-600 dark:text-zinc-300">
                                             {formatDuration(sub.timeTakenSeconds)}
                                         </td>
                                         <td className="px-5 py-3.5">
@@ -213,7 +213,7 @@ export const QuizAnalyticsPage = () => {
                                                     "inline-flex items-center gap-1 text-xs font-semibold",
                                                     sub.tabSwitchCount > 0
                                                         ? "text-amber-600"
-                                                        : "text-slate-400",
+                                                        : "text-zinc-400",
                                                 )}
                                             >
                                                 {sub.tabSwitchCount > 0 && (
@@ -222,15 +222,15 @@ export const QuizAnalyticsPage = () => {
                                                 {sub.tabSwitchCount}
                                             </span>
                                         </td>
-                                        <td className="px-5 py-3.5 text-xs text-slate-500">
+                                        <td className="px-5 py-3.5 text-xs text-zinc-500">
                                             {formatDateTime(sub.submittedAt)}
                                         </td>
                                         <td className="px-5 py-3.5 text-right">
                                             <Link
                                                 to={`/attempts/${sub._id}/result`}
-                                                className="text-xs font-semibold text-indigo-600 hover:text-indigo-500"
+                                                className="text-xs font-semibold text-blue-600 hover:text-blue-500"
                                             >
-                                                Inspect →
+                                                Inspect â†’
                                             </Link>
                                         </td>
                                     </tr>

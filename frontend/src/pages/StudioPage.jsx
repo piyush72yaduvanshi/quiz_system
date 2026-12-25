@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -77,10 +77,10 @@ export const StudioPage = () => {
         <div className="space-y-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
                         Quiz Studio
                     </h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                         Create, edit, publish, and analyze your assessments.
                     </p>
                 </div>
@@ -123,7 +123,7 @@ export const StudioPage = () => {
                                         className={
                                             quiz.isPublished
                                                 ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300"
-                                                : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                                                : "bg-zinc-100 text-zinc-600 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
                                         }
                                     >
                                         {quiz.isPublished ? "Published" : "Draft"}
@@ -131,16 +131,16 @@ export const StudioPage = () => {
                                     <Badge className={cn("capitalize", difficultyStyles[quiz.difficulty])}>
                                         {quiz.difficulty}
                                     </Badge>
-                                    <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                                    <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
                                         {quiz.category}
                                     </span>
                                 </div>
 
-                                <h3 className="mt-2 truncate text-base font-bold text-slate-900 dark:text-white">
+                                <h3 className="mt-2 truncate text-base font-bold text-zinc-900 dark:text-white">
                                     {quiz.title}
                                 </h3>
 
-                                <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                                <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-zinc-500">
                                     <span className="inline-flex items-center gap-1">
                                         <HelpCircle className="h-3.5 w-3.5" />
                                         {quiz.totalQuestions} questions
@@ -154,7 +154,7 @@ export const StudioPage = () => {
                                         {quiz.submissionCount || 0} submissions
                                     </span>
                                     {quiz.submissionCount > 0 && (
-                                        <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                                        <span className="font-semibold text-blue-600 dark:text-blue-400">
                                             Avg: {quiz.avgScore}%
                                         </span>
                                     )}
@@ -206,7 +206,7 @@ export const StudioPage = () => {
                 onClose={() => !deleting && setDeleteTarget(null)}
                 title="Delete quiz?"
             >
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
                     This will permanently delete <strong>{deleteTarget?.title}</strong> and all
                     associated student attempts. This action cannot be undone.
                 </p>

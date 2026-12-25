@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -57,7 +57,7 @@ export const ResultPage = () => {
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <Link
                     to="/history"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-blue-600 dark:text-zinc-400"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to attempts
@@ -101,37 +101,37 @@ export const ResultPage = () => {
                             )}
                         </div>
 
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
                             {result.quiz?.title}
                         </h1>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                        <p className="text-sm text-zinc-500 dark:text-zinc-400">
                             Submitted on {formatDateTime(result.submittedAt)}
-                            {result.student?.name && ` • Candidate: ${result.student.name}`}
+                            {result.student?.name && ` â€¢ Candidate: ${result.student.name}`}
                         </p>
 
                         <div className="grid grid-cols-2 gap-3 pt-3 sm:grid-cols-4">
-                            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-                                <p className="text-[11px] uppercase text-slate-400">Points</p>
-                                <p className="mt-1 text-base font-bold text-slate-900 dark:text-white">
+                            <div className="rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/60">
+                                <p className="text-[11px] uppercase text-zinc-400">Points</p>
+                                <p className="mt-1 text-base font-bold text-zinc-900 dark:text-white">
                                     {result.score} / {result.totalPoints}
                                 </p>
                             </div>
-                            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-                                <p className="text-[11px] uppercase text-slate-400">Correct</p>
+                            <div className="rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/60">
+                                <p className="text-[11px] uppercase text-zinc-400">Correct</p>
                                 <p className="mt-1 text-base font-bold text-emerald-600 dark:text-emerald-400">
                                     {result.correctCount} / {result.totalQuestions}
                                 </p>
                             </div>
-                            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-                                <p className="text-[11px] uppercase text-slate-400 flex items-center justify-center md:justify-start gap-1">
+                            <div className="rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/60">
+                                <p className="text-[11px] uppercase text-zinc-400 flex items-center justify-center md:justify-start gap-1">
                                     <Clock className="h-3 w-3" /> Time
                                 </p>
-                                <p className="mt-1 text-base font-bold text-slate-900 dark:text-white">
+                                <p className="mt-1 text-base font-bold text-zinc-900 dark:text-white">
                                     {formatDuration(result.timeTakenSeconds)}
                                 </p>
                             </div>
-                            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-                                <p className="text-[11px] uppercase text-slate-400 flex items-center justify-center md:justify-start gap-1">
+                            <div className="rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/60">
+                                <p className="text-[11px] uppercase text-zinc-400 flex items-center justify-center md:justify-start gap-1">
                                     <ShieldAlert className="h-3 w-3" /> Tab Switches
                                 </p>
                                 <p
@@ -139,7 +139,7 @@ export const ResultPage = () => {
                                         "mt-1 text-base font-bold",
                                         result.tabSwitchCount > 0
                                             ? "text-amber-600 dark:text-amber-400"
-                                            : "text-slate-900 dark:text-white",
+                                            : "text-zinc-900 dark:text-white",
                                     )}
                                 >
                                     {result.tabSwitchCount}
@@ -158,7 +158,7 @@ export const ResultPage = () => {
                                 fill="none"
                                 stroke="currentColor"
                                 strokeWidth="12"
-                                className="text-slate-100 dark:text-slate-800"
+                                className="text-zinc-100 dark:text-zinc-800"
                             />
                             <circle
                                 cx="68"
@@ -179,10 +179,10 @@ export const ResultPage = () => {
                             />
                         </svg>
                         <div className="absolute flex flex-col items-center">
-                            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                            <span className="text-3xl font-extrabold text-zinc-900 dark:text-white">
                                 {result.percentage}%
                             </span>
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[11px] text-zinc-500">
                                 Pass: {result.quiz?.passingScore}%
                             </span>
                         </div>
@@ -194,8 +194,8 @@ export const ResultPage = () => {
             {result.canReview && result.review?.length > 0 ? (
                 <div className="space-y-4">
                     <div className="flex items-center gap-2">
-                        <Trophy className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                        <Trophy className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                        <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
                             Answer Review
                         </h2>
                     </div>
@@ -204,7 +204,7 @@ export const ResultPage = () => {
                         <Card key={item.questionId} className="p-5 sm:p-6">
                             <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                    <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                                    <span className="rounded-lg bg-zinc-100 px-2.5 py-1 text-xs font-bold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                                         Q{idx + 1}
                                     </span>
                                     {item.isCorrect ? (
@@ -219,7 +219,7 @@ export const ResultPage = () => {
                                 </div>
                             </div>
 
-                            <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+                            <h3 className="mt-3 text-base font-semibold text-zinc-900 dark:text-white">
                                 {item.questionText}
                             </h3>
 
@@ -229,7 +229,7 @@ export const ResultPage = () => {
                                         ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200"
                                         : opt.isSelected && !opt.isCorrect
                                           ? "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200"
-                                          : "border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300";
+                                          : "border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-[#111113] dark:text-zinc-300";
 
                                     return (
                                         <div
@@ -257,8 +257,8 @@ export const ResultPage = () => {
                             </div>
 
                             {item.explanation && (
-                                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 text-xs leading-relaxed text-indigo-900 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-indigo-200">
-                                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50/70 p-3.5 text-xs leading-relaxed text-indigo-900 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-200">
+                                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
                                     <span>
                                         <strong>Explanation:</strong> {item.explanation}
                                     </span>
@@ -268,7 +268,7 @@ export const ResultPage = () => {
                     ))}
                 </div>
             ) : (
-                <Card className="p-6 text-center text-sm text-slate-500">
+                <Card className="p-6 text-center text-sm text-zinc-500">
                     The instructor has disabled answer key review for this assessment.
                 </Card>
             )}

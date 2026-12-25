@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+﻿import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import {
     Search,
@@ -54,10 +54,10 @@ export const QuizzesPage = () => {
         <div className="space-y-6">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
                         Browse Quizzes
                     </h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                         Choose an assessment, test your knowledge, and climb the leaderboard.
                     </p>
                 </div>
@@ -67,20 +67,20 @@ export const QuizzesPage = () => {
             <Card className="p-4">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center">
                     <div className="relative flex-1">
-                        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -tranzinc-y-1/2 text-zinc-400" />
                         <input
                             type="text"
                             placeholder="Search quizzes by title, topic, or tag..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
+                            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-100"
                         />
                     </div>
 
                     <select
                         value={difficulty}
                         onChange={(e) => setDifficulty(e.target.value)}
-                        className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
                     >
                         <option value="all">All difficulties</option>
                         <option value="easy">Easy</option>
@@ -98,8 +98,8 @@ export const QuizzesPage = () => {
                                 className={cn(
                                     "rounded-full px-3.5 py-1 text-xs font-medium transition",
                                     category === cat
-                                        ? "bg-indigo-600 text-white shadow-sm"
-                                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700",
+                                        ? "bg-blue-600 text-white shadow-sm"
+                                        : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700",
                                 )}
                             >
                                 {cat === "all" ? "All Categories" : cat}
@@ -133,16 +133,16 @@ export const QuizzesPage = () => {
                         return (
                             <Card
                                 key={quiz._id}
-                                className="flex flex-col justify-between p-5 transition hover:-translate-y-0.5 hover:shadow-md"
+                                className="flex flex-col justify-between p-5 transition hover:-tranzinc-y-0.5 hover:shadow-md"
                             >
                                 <div>
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                                        <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                                             {quiz.category}
                                         </span>
                                         <div className="flex items-center gap-1.5">
                                             {!quiz.isPublished && (
-                                                <Badge className="bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300">
+                                                <Badge className="bg-zinc-100 text-zinc-600 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300">
                                                     Draft
                                                 </Badge>
                                             )}
@@ -152,49 +152,49 @@ export const QuizzesPage = () => {
                                         </div>
                                     </div>
 
-                                    <h3 className="mt-2.5 text-base font-bold text-slate-900 dark:text-white">
+                                    <h3 className="mt-2.5 text-base font-bold text-zinc-900 dark:text-white">
                                         {quiz.title}
                                     </h3>
-                                    <p className="mt-1.5 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">
+                                    <p className="mt-1.5 line-clamp-2 text-sm text-zinc-500 dark:text-zinc-400">
                                         {quiz.description || "Test your mastery on this subject."}
                                     </p>
 
-                                    <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center dark:bg-slate-800/60">
+                                    <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-zinc-50 p-3 text-center dark:bg-zinc-800/60">
                                         <div>
-                                            <div className="flex items-center justify-center gap-1 text-slate-400">
+                                            <div className="flex items-center justify-center gap-1 text-zinc-400">
                                                 <HelpCircle className="h-3.5 w-3.5" />
                                             </div>
-                                            <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">
+                                            <p className="mt-0.5 text-sm font-semibold text-zinc-900 dark:text-white">
                                                 {quiz.totalQuestions}
                                             </p>
-                                            <p className="text-[10px] text-slate-500">Questions</p>
+                                            <p className="text-[10px] text-zinc-500">Questions</p>
                                         </div>
                                         <div>
-                                            <div className="flex items-center justify-center gap-1 text-slate-400">
+                                            <div className="flex items-center justify-center gap-1 text-zinc-400">
                                                 <Clock className="h-3.5 w-3.5" />
                                             </div>
-                                            <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">
+                                            <p className="mt-0.5 text-sm font-semibold text-zinc-900 dark:text-white">
                                                 {quiz.timeLimitMinutes}m
                                             </p>
-                                            <p className="text-[10px] text-slate-500">Duration</p>
+                                            <p className="text-[10px] text-zinc-500">Duration</p>
                                         </div>
                                         <div>
-                                            <div className="flex items-center justify-center gap-1 text-slate-400">
+                                            <div className="flex items-center justify-center gap-1 text-zinc-400">
                                                 <Target className="h-3.5 w-3.5" />
                                             </div>
-                                            <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">
+                                            <p className="mt-0.5 text-sm font-semibold text-zinc-900 dark:text-white">
                                                 {quiz.passingScore}%
                                             </p>
-                                            <p className="text-[10px] text-slate-500">Pass Mark</p>
+                                            <p className="text-[10px] text-zinc-500">Pass Mark</p>
                                         </div>
                                     </div>
 
                                     {myStats.bestScore !== null && myStats.bestScore !== undefined && (
                                         <div className="mt-3 flex items-center justify-between text-xs">
-                                            <span className="inline-flex items-center gap-1 text-slate-500">
+                                            <span className="inline-flex items-center gap-1 text-zinc-500">
                                                 <Trophy className="h-3.5 w-3.5 text-amber-500" />
                                                 Best score:{" "}
-                                                <strong className="text-slate-800 dark:text-slate-200">
+                                                <strong className="text-zinc-800 dark:text-zinc-200">
                                                     {myStats.bestScore}%
                                                 </strong>
                                             </span>
@@ -208,8 +208,8 @@ export const QuizzesPage = () => {
                                     )}
                                 </div>
 
-                                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                                    <span className="text-xs text-slate-500">
+                                <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                                    <span className="text-xs text-zinc-500">
                                         {attemptsLeft === "Unlimited"
                                             ? "Unlimited tries"
                                             : `${attemptsLeft} attempt${attemptsLeft === 1 ? "" : "s"} left`}

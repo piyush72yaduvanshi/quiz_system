@@ -25,64 +25,46 @@ import {
 } from "lucide-react";
 import api from "../lib/api";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import { Badge, Button, Card, Spinner } from "../components/ui";
 import { cn, difficultyStyles, formatDate } from "../lib/utils";
 
-const StatCard = ({ icon: Icon, label, value, hint, accent = "indigo" }) => {
-    const accents = {
-        indigo: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
-        emerald: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
-        amber: "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
-        violet: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
-    };
-
-    return (
-        <Card className="p-5">
-            <div className="flex items-start justify-between">
-                <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        {label}
-                    </p>
-                    <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        {value}
-                    </p>
-                    {hint && (
-                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                            {hint}
-                        </p>
-                    )}
-                </div>
-                <div className={cn("flex h-11 w-11 items-center justify-center rounded-xl", accents[accent])}>
-                    <Icon className="h-5 w-5" />
-                </div>
-            </div>
-        </Card>
-    );
-};
+const StatCard = ({ icon: Icon, label, value, hint }) => (
+    <Card className="p-5">
+        <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                {label}
+            </p>
+            <Icon className="h-4 w-4 text-zinc-400 dark:text-zinc-500" />
+        </div>
+        <p className="mt-3 font-mono text-2xl font-bold tracking-tight text-zinc-950 tabular-nums dark:text-white">
+            {value}
+        </p>
+        {hint && (
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                {hint}
+            </p>
+        )}
+    </Card>
+);
 
 export const DashboardPage = () => {
     const { user, isMentorOrAdmin, isAdmin } = useAuth();
+    const { theme } = useTheme();
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const load = async () => {
-            try {
-                const { data } = await api.get("/attempts/dashboard-stats");
-                setStats(data.data);
-            } catch {
-                setStats(null);
-            } finally {
-                setLoading(false);
-            }
-        };
-        load();
+        api.get("/attempts/dashboard-stats")
+            .then(({ data }) => setStats(data.data))
+            .catch(() => setStats(null))
+            .finally(() => setLoading(false));
     }, []);
 
     if (loading) {
         return (
             <div className="flex h-64 items-center justify-center">
-                <Spinner className="h-8 w-8" />
+                <Spinner className="h-6 w-6" />
             </div>
         );
     }
@@ -99,66 +81,74 @@ export const DashboardPage = () => {
     const mentor = stats?.mentor;
     const admin = stats?.admin;
 
+    const isDark = theme === "dark";
+    const gridColor = isDark ? "#27272a" : "#f4f4f5";
+    const tickColor = isDark ? "#71717a" : "#a1a1aa";
+    const tooltipStyle = {
+        borderRadius: "10px",
+        border: `1px solid ${isDark ? "#27272a" : "#e4e4e7"}`,
+        backgroundColor: isDark ? "#111113" : "#ffffff",
+        color: isDark ? "#fafafa" : "#09090b",
+        fontSize: "12px",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+    };
+
     return (
         <div className="space-y-6">
-            {/* Header banner */}
-            <div className="flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white shadow-sm sm:flex-row sm:items-center">
+            {/* Editorial Minimal Header */}
+            <div className="flex flex-col justify-between gap-4 border-b border-zinc-200/80 pb-6 sm:flex-row sm:items-end dark:border-zinc-800/80">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight">
-                        Hello, {user?.name?.split(" ")[0]}
+                    <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-[26px] dark:text-white">
+                        Welcome back, {user?.name}
                     </h1>
-                    <p className="mt-1 text-sm text-indigo-100">
+                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                         {isMentorOrAdmin
-                            ? "Manage your assessments, monitor submissions, and track learner progress."
-                            : `There are ${student.availableQuizzesCount} published quizzes ready for you to explore.`}
+                            ? "Monitor quiz activity, submissions, and learner performance at a glance."
+                            : `You have ${student.availableQuizzesCount} published quizzes ready to attempt.`}
                     </p>
                 </div>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                     <Link to="/quizzes">
-                        <Button className="bg-white text-indigo-700 hover:bg-indigo-50 shadow-none">
-                            <BookOpen className="h-4 w-4" />
+                        <Button variant="secondary" size="sm">
+                            <BookOpen className="h-3.5 w-3.5" />
                             Browse Quizzes
                         </Button>
                     </Link>
                     {isMentorOrAdmin && (
                         <Link to="/studio/new">
-                            <Button className="bg-indigo-500/40 text-white border border-white/25 hover:bg-indigo-500/60 shadow-none">
-                                <Plus className="h-4 w-4" />
-                                New Quiz
+                            <Button size="sm">
+                                <Plus className="h-3.5 w-3.5" />
+                                Create Quiz
                             </Button>
                         </Link>
                     )}
                 </div>
             </div>
 
-            {/* Admin platform bar */}
+            {/* Admin Overview Strip */}
             {isAdmin && admin && (
                 <div className="grid gap-4 sm:grid-cols-3">
                     <StatCard
                         icon={Users}
-                        label="Total Platform Users"
+                        label="Platform Users"
                         value={admin.totalUsers}
                         hint="Students, instructors & admins"
-                        accent="violet"
                     />
                     <StatCard
                         icon={BookOpen}
                         label="Total Quizzes"
                         value={admin.totalQuizzes}
                         hint="Drafts and published"
-                        accent="indigo"
                     />
                     <StatCard
                         icon={FileCheck}
-                        label="Completed Attempts"
+                        label="Graded Attempts"
                         value={admin.totalAttempts}
-                        hint="Across all quizzes"
-                        accent="emerald"
+                        hint="Across all assessments"
                     />
                 </div>
             )}
 
-            {/* Mentor KPIs */}
             {isMentorOrAdmin && mentor ? (
                 <>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -166,46 +156,42 @@ export const DashboardPage = () => {
                             icon={PenSquare}
                             label={isAdmin ? "Managed Quizzes" : "My Quizzes"}
                             value={mentor.totalQuizzes}
-                            hint={`${mentor.publishedQuizzes} published`}
-                            accent="indigo"
+                            hint={`${mentor.publishedQuizzes} published live`}
                         />
                         <StatCard
                             icon={FileCheck}
                             label="Total Submissions"
                             value={mentor.totalSubmissions}
                             hint="Graded automatically"
-                            accent="emerald"
                         />
                         <StatCard
                             icon={TrendingUp}
-                            label="Average Score"
+                            label="Class Average"
                             value={`${mentor.classAvg}%`}
                             hint="Across all submissions"
-                            accent="amber"
                         />
                         <StatCard
                             icon={Award}
                             label="My Attempts"
                             value={student.totalAttempts}
-                            hint={`Avg ${student.avgScore}%`}
-                            accent="violet"
+                            hint={`Personal avg ${student.avgScore}%`}
                         />
                     </div>
 
-                    <div className="grid gap-6 lg:grid-cols-3">
+                    <div className="grid gap-5 lg:grid-cols-3">
                         <Card className="p-5 lg:col-span-2">
-                            <div className="mb-4 flex items-center justify-between">
+                            <div className="mb-5 flex items-center justify-between">
                                 <div>
-                                    <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                                    <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
                                         Quiz Average Performance
                                     </h2>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Average percentage score per quiz
+                                    <p className="text-xs text-zinc-500">
+                                        Mean percentage score per assessment
                                     </p>
                                 </div>
                                 <Link
                                     to="/studio"
-                                    className="text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                                    className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
                                 >
                                     Open Studio →
                                 </Link>
@@ -214,66 +200,64 @@ export const DashboardPage = () => {
                                 <div className="h-64">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart data={mentor.quizPerformance}>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.4} />
-                                            <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                                            <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} />
-                                            <Tooltip
-                                                contentStyle={{
-                                                    borderRadius: "12px",
-                                                    border: "1px solid #e2e8f0",
-                                                    fontSize: "12px",
-                                                }}
+                                            <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                                            <XAxis dataKey="name" tick={{ fontSize: 11, fill: tickColor }} axisLine={false} tickLine={false} />
+                                            <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: tickColor }} axisLine={false} tickLine={false} />
+                                            <Tooltip contentStyle={tooltipStyle} />
+                                            <Bar
+                                                dataKey="avgScore"
+                                                name="Avg Score %"
+                                                fill={isDark ? "#3b82f6" : "#09090b"}
+                                                radius={[6, 6, 0, 0]}
+                                                maxBarSize={44}
                                             />
-                                            <Bar dataKey="avgScore" name="Avg Score %" fill="#4f46e5" radius={[8, 8, 0, 0]} />
                                         </BarChart>
                                     </ResponsiveContainer>
                                 </div>
                             ) : (
-                                <div className="flex h-64 items-center justify-center text-sm text-slate-500">
-                                    Create a quiz to see performance insights.
+                                <div className="flex h-64 items-center justify-center text-sm text-zinc-500">
+                                    Create a quiz to unlock analytics.
                                 </div>
                             )}
                         </Card>
 
                         <Card className="p-5">
                             <div className="mb-4 flex items-center justify-between">
-                                <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                                <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
                                     Recent Quizzes
                                 </h2>
-                                <Link to="/studio/new" className="text-xs font-medium text-indigo-600">
+                                <Link to="/studio/new" className="text-xs font-medium text-blue-600 dark:text-blue-400">
                                     + New
                                 </Link>
                             </div>
-                            <div className="space-y-3">
+                            <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
                                 {mentor.recentQuizzes.map((q) => (
                                     <Link
                                         key={q._id}
                                         to={`/studio/${q._id}/analytics`}
-                                        className="block rounded-xl border border-slate-100 p-3 transition hover:border-indigo-200 hover:bg-indigo-50/40 dark:border-slate-800 dark:hover:bg-slate-800/60"
+                                        className="block py-3 first:pt-0 last:pb-0 transition hover:opacity-80"
                                     >
                                         <div className="flex items-start justify-between gap-2">
-                                            <p className="line-clamp-1 text-sm font-medium text-slate-900 dark:text-white">
+                                            <p className="line-clamp-1 text-sm font-medium text-zinc-950 dark:text-white">
                                                 {q.title}
                                             </p>
                                             <Badge
                                                 className={
                                                     q.isPublished
-                                                        ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300"
-                                                        : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                                                        ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                                                        : "border-zinc-500/20 bg-zinc-500/10 text-zinc-600 dark:text-zinc-400"
                                                 }
                                             >
                                                 {q.isPublished ? "Live" : "Draft"}
                                             </Badge>
                                         </div>
-                                        <div className="mt-1.5 flex items-center gap-3 text-xs text-slate-500">
-                                            <span>{q.totalQuestions} Qs</span>
-                                            <span>•</span>
-                                            <span>{q.timeLimitMinutes} min</span>
-                                        </div>
+                                        <p className="mt-1 font-mono text-[11px] text-zinc-500">
+                                            {q.totalQuestions} Qs · {q.timeLimitMinutes} min
+                                        </p>
                                     </Link>
                                 ))}
                                 {mentor.recentQuizzes.length === 0 && (
-                                    <p className="py-8 text-center text-sm text-slate-500">
+                                    <p className="py-8 text-center text-sm text-zinc-500">
                                         No quizzes created yet.
                                     </p>
                                 )}
@@ -282,7 +266,6 @@ export const DashboardPage = () => {
                     </div>
                 </>
             ) : (
-                /* Student Dashboard */
                 <>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         <StatCard
@@ -290,39 +273,35 @@ export const DashboardPage = () => {
                             label="Completed Quizzes"
                             value={student.totalAttempts}
                             hint="Total graded attempts"
-                            accent="indigo"
                         />
                         <StatCard
                             icon={TrendingUp}
                             label="Average Score"
                             value={`${student.avgScore}%`}
                             hint="Across all attempts"
-                            accent="violet"
                         />
                         <StatCard
                             icon={CheckCircle2}
                             label="Pass Rate"
                             value={`${student.passRate}%`}
                             hint={`${student.passedCount} passed`}
-                            accent="emerald"
                         />
                         <StatCard
                             icon={BookOpen}
                             label="Available Quizzes"
                             value={student.availableQuizzesCount}
                             hint="Ready to attempt"
-                            accent="amber"
                         />
                     </div>
 
-                    <div className="grid gap-6 lg:grid-cols-3">
+                    <div className="grid gap-5 lg:grid-cols-3">
                         <Card className="p-5 lg:col-span-2">
-                            <div className="mb-4">
-                                <h2 className="text-base font-semibold text-slate-900 dark:text-white">
-                                    Performance Trend
+                            <div className="mb-5">
+                                <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
+                                    Score Trend
                                 </h2>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Your scores across recent quiz attempts
+                                <p className="text-xs text-zinc-500">
+                                    Performance across your recent submissions
                                 </p>
                             </div>
                             {student.scoreTrend.length > 0 ? (
@@ -331,26 +310,20 @@ export const DashboardPage = () => {
                                         <AreaChart data={student.scoreTrend}>
                                             <defs>
                                                 <linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3} />
-                                                    <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
+                                                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.18} />
+                                                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
                                                 </linearGradient>
                                             </defs>
-                                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.4} />
-                                            <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                                            <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} />
-                                            <Tooltip
-                                                contentStyle={{
-                                                    borderRadius: "12px",
-                                                    border: "1px solid #e2e8f0",
-                                                    fontSize: "12px",
-                                                }}
-                                            />
+                                            <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                                            <XAxis dataKey="name" tick={{ fontSize: 11, fill: tickColor }} axisLine={false} tickLine={false} />
+                                            <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: tickColor }} axisLine={false} tickLine={false} />
+                                            <Tooltip contentStyle={tooltipStyle} />
                                             <Area
                                                 type="monotone"
                                                 dataKey="score"
                                                 name="Score %"
-                                                stroke="#4f46e5"
-                                                strokeWidth={2.5}
+                                                stroke="#2563eb"
+                                                strokeWidth={2}
                                                 fill="url(#scoreGrad)"
                                             />
                                         </AreaChart>
@@ -358,13 +331,13 @@ export const DashboardPage = () => {
                                 </div>
                             ) : (
                                 <div className="flex h-64 flex-col items-center justify-center gap-3 text-center">
-                                    <p className="text-sm text-slate-500">
-                                        Complete your first quiz to unlock your score trend chart.
+                                    <p className="text-sm text-zinc-500">
+                                        Complete your first quiz to see your score trend.
                                     </p>
                                     <Link to="/quizzes">
                                         <Button size="sm">
-                                            Explore Quizzes
-                                            <ArrowRight className="h-4 w-4" />
+                                            Browse Quizzes
+                                            <ArrowRight className="h-3.5 w-3.5" />
                                         </Button>
                                     </Link>
                                 </div>
@@ -373,30 +346,30 @@ export const DashboardPage = () => {
 
                         <Card className="p-5">
                             <div className="mb-4 flex items-center justify-between">
-                                <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                                <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
                                     Recent Attempts
                                 </h2>
                                 <Link
                                     to="/history"
-                                    className="text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                                    className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
                                 >
                                     View all
                                 </Link>
                             </div>
-                            <div className="space-y-3">
+                            <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
                                 {student.recentAttempts.map((att) => (
                                     <Link
                                         key={att._id}
                                         to={`/attempts/${att._id}/result`}
-                                        className="block rounded-xl border border-slate-100 p-3 transition hover:border-indigo-200 hover:bg-indigo-50/40 dark:border-slate-800 dark:hover:bg-slate-800/60"
+                                        className="block py-3 first:pt-0 last:pb-0 transition hover:opacity-80"
                                     >
                                         <div className="flex items-start justify-between gap-2">
-                                            <p className="line-clamp-1 text-sm font-medium text-slate-900 dark:text-white">
+                                            <p className="line-clamp-1 text-sm font-medium text-zinc-950 dark:text-white">
                                                 {att.quiz?.title || "Quiz"}
                                             </p>
                                             <span
                                                 className={cn(
-                                                    "text-sm font-bold",
+                                                    "font-mono text-sm font-bold tabular-nums",
                                                     att.passed
                                                         ? "text-emerald-600 dark:text-emerald-400"
                                                         : "text-rose-600 dark:text-rose-400",
@@ -405,7 +378,7 @@ export const DashboardPage = () => {
                                                 {att.percentage}%
                                             </span>
                                         </div>
-                                        <div className="mt-1.5 flex items-center justify-between text-xs text-slate-500">
+                                        <div className="mt-1 flex items-center justify-between text-xs text-zinc-500">
                                             <span className="inline-flex items-center gap-1">
                                                 <Clock className="h-3 w-3" />
                                                 {formatDate(att.submittedAt)}
@@ -419,8 +392,8 @@ export const DashboardPage = () => {
                                     </Link>
                                 ))}
                                 {student.recentAttempts.length === 0 && (
-                                    <p className="py-8 text-center text-sm text-slate-500">
-                                        No attempts yet. Start a quiz!
+                                    <p className="py-8 text-center text-sm text-zinc-500">
+                                        No attempts yet.
                                     </p>
                                 )}
                             </div>

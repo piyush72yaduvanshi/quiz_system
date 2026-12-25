@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -79,7 +79,7 @@ export const QuizDetailPage = () => {
         <div className="space-y-6">
             <Link
                 to="/quizzes"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-blue-600 dark:text-zinc-400"
             >
                 <ArrowLeft className="h-4 w-4" />
                 Back to quizzes
@@ -91,14 +91,14 @@ export const QuizDetailPage = () => {
                     <Card className="p-6">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                                     {quiz.category}
                                 </span>
                                 <Badge className={cn("capitalize", difficultyStyles[quiz.difficulty])}>
                                     {quiz.difficulty}
                                 </Badge>
                                 {!quiz.isPublished && (
-                                    <Badge className="bg-slate-100 text-slate-600 border-slate-200">
+                                    <Badge className="bg-zinc-100 text-zinc-600 border-zinc-200">
                                         Draft
                                     </Badge>
                                 )}
@@ -121,10 +121,10 @@ export const QuizDetailPage = () => {
                             )}
                         </div>
 
-                        <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                        <h1 className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
                             {quiz.title}
                         </h1>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                             {quiz.description || "Read the instructions carefully before starting your attempt."}
                         </p>
 
@@ -139,13 +139,13 @@ export const QuizDetailPage = () => {
                                 return (
                                     <div
                                         key={item.label}
-                                        className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50"
+                                        className="rounded-xl border border-zinc-100 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/50"
                                     >
-                                        <Icon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                                        <p className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
+                                        <Icon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                        <p className="mt-2 text-lg font-bold text-zinc-900 dark:text-white">
                                             {item.value}
                                         </p>
-                                        <p className="text-xs text-slate-500">{item.label}</p>
+                                        <p className="text-xs text-zinc-500">{item.label}</p>
                                     </div>
                                 );
                             })}
@@ -176,14 +176,14 @@ export const QuizDetailPage = () => {
                             </ul>
                         </div>
 
-                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5 dark:border-slate-800">
-                            <div className="text-sm text-slate-500 dark:text-slate-400">
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-100 pt-5 dark:border-zinc-800">
+                            <div className="text-sm text-zinc-500 dark:text-zinc-400">
                                 Attempts remaining:{" "}
-                                <strong className="text-slate-900 dark:text-white">
+                                <strong className="text-zinc-900 dark:text-white">
                                     {attemptsRemaining}
                                 </strong>
                                 {quiz.createdBy?.name && (
-                                    <span className="ml-3">• Created by {quiz.createdBy.name}</span>
+                                    <span className="ml-3">â€¢ Created by {quiz.createdBy.name}</span>
                                 )}
                             </div>
                             <Button
@@ -213,12 +213,12 @@ export const QuizDetailPage = () => {
                     {/* My previous attempts */}
                     {quiz.myAttempts && quiz.myAttempts.length > 0 && (
                         <Card className="p-5">
-                            <h2 className="mb-3 text-base font-semibold text-slate-900 dark:text-white">
+                            <h2 className="mb-3 text-base font-semibold text-zinc-900 dark:text-white">
                                 Your Previous Attempts
                             </h2>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
-                                    <thead className="border-b border-slate-100 text-xs uppercase text-slate-400 dark:border-slate-800">
+                                    <thead className="border-b border-zinc-100 text-xs uppercase text-zinc-400 dark:border-zinc-800">
                                         <tr>
                                             <th className="py-2.5 pr-4">Date</th>
                                             <th className="py-2.5 pr-4">Score</th>
@@ -227,16 +227,16 @@ export const QuizDetailPage = () => {
                                             <th className="py-2.5 text-right">Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                                         {quiz.myAttempts.map((att) => (
                                             <tr key={att._id}>
-                                                <td className="py-3 pr-4 text-slate-600 dark:text-slate-300">
+                                                <td className="py-3 pr-4 text-zinc-600 dark:text-zinc-300">
                                                     {formatDateTime(att.submittedAt)}
                                                 </td>
-                                                <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
+                                                <td className="py-3 pr-4 font-semibold text-zinc-900 dark:text-white">
                                                     {att.percentage}% ({att.score}/{att.totalPoints})
                                                 </td>
-                                                <td className="py-3 pr-4 text-slate-500">
+                                                <td className="py-3 pr-4 text-zinc-500">
                                                     {formatDuration(att.timeTakenSeconds)}
                                                 </td>
                                                 <td className="py-3 pr-4">
@@ -253,9 +253,9 @@ export const QuizDetailPage = () => {
                                                 <td className="py-3 text-right">
                                                     <Link
                                                         to={`/attempts/${att._id}/result`}
-                                                        className="text-xs font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                                                        className="text-xs font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400"
                                                     >
-                                                        Review →
+                                                        Review â†’
                                                     </Link>
                                                 </td>
                                             </tr>
@@ -271,13 +271,13 @@ export const QuizDetailPage = () => {
                 <Card className="h-fit p-5">
                     <div className="mb-4 flex items-center gap-2">
                         <Trophy className="h-5 w-5 text-amber-500" />
-                        <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                        <h2 className="text-base font-semibold text-zinc-900 dark:text-white">
                             Leaderboard
                         </h2>
                     </div>
 
                     {leaderboard.length === 0 ? (
-                        <p className="py-8 text-center text-sm text-slate-500">
+                        <p className="py-8 text-center text-sm text-zinc-500">
                             Be the first to top the leaderboard!
                         </p>
                     ) : (
@@ -288,8 +288,8 @@ export const QuizDetailPage = () => {
                                     className={cn(
                                         "flex items-center justify-between rounded-xl border p-3",
                                         entry.isCurrentUser
-                                            ? "border-indigo-200 bg-indigo-50/70 dark:border-indigo-500/30 dark:bg-indigo-500/10"
-                                            : "border-slate-100 dark:border-slate-800",
+                                            ? "border-blue-200 bg-blue-50/70 dark:border-blue-500/30 dark:bg-blue-500/10"
+                                            : "border-zinc-100 dark:border-zinc-800",
                                     )}
                                 >
                                     <div className="flex items-center gap-3">
@@ -299,24 +299,24 @@ export const QuizDetailPage = () => {
                                                 entry.rank === 1
                                                     ? "bg-amber-100 text-amber-700"
                                                     : entry.rank === 2
-                                                      ? "bg-slate-200 text-slate-700"
+                                                      ? "bg-zinc-200 text-zinc-700"
                                                       : entry.rank === 3
                                                         ? "bg-orange-100 text-orange-700"
-                                                        : "bg-slate-100 text-slate-500 dark:bg-slate-800",
+                                                        : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800",
                                             )}
                                         >
                                             {entry.rank}
                                         </span>
                                         <div>
-                                            <p className="text-sm font-medium text-slate-900 dark:text-white">
+                                            <p className="text-sm font-medium text-zinc-900 dark:text-white">
                                                 {entry.name} {entry.isCurrentUser && "(You)"}
                                             </p>
-                                            <p className="text-[11px] text-slate-500">
+                                            <p className="text-[11px] text-zinc-500">
                                                 {formatDuration(entry.timeTakenSeconds)}
                                             </p>
                                         </div>
                                     </div>
-                                    <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
+                                    <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
                                         {entry.percentage}%
                                     </span>
                                 </div>

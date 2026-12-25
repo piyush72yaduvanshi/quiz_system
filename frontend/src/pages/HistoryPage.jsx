@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, XCircle, Clock, History, ArrowRight } from "lucide-react";
 import api from "../lib/api";
@@ -28,10 +28,10 @@ export const HistoryPage = () => {
         <div className="space-y-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
                         My Attempts
                     </h1>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                         Review past quiz submissions, scores, and detailed explanations.
                     </p>
                 </div>
@@ -47,8 +47,8 @@ export const HistoryPage = () => {
                             onClick={() => setFilter(tab.id)}
                             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                                 filter === tab.id
-                                    ? "bg-indigo-600 text-white"
-                                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300"
+                                    ? "bg-blue-600 text-white"
+                                    : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-50 dark:bg-[#111113] dark:border-zinc-700 dark:text-zinc-300"
                             }`}
                         >
                             {tab.label}
@@ -79,7 +79,7 @@ export const HistoryPage = () => {
                 <Card className="overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
-                            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-800/50">
+                            <thead className="border-b border-zinc-200 bg-zinc-50 text-xs uppercase text-zinc-500 dark:border-zinc-800 dark:bg-zinc-800/50">
                                 <tr>
                                     <th className="px-5 py-3.5">Quiz</th>
                                     <th className="px-5 py-3.5">Score</th>
@@ -89,37 +89,37 @@ export const HistoryPage = () => {
                                     <th className="px-5 py-3.5 text-right">Action</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                                 {filtered.map((att) => (
                                     <tr
                                         key={att._id}
-                                        className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40"
+                                        className="hover:bg-zinc-50/60 dark:hover:bg-zinc-800/40"
                                     >
                                         <td className="px-5 py-4">
-                                            <p className="font-semibold text-slate-900 dark:text-white">
+                                            <p className="font-semibold text-zinc-900 dark:text-white">
                                                 {att.quiz?.title || "Deleted Quiz"}
                                             </p>
-                                            <p className="text-xs text-slate-500">
-                                                {att.quiz?.category || "—"}
+                                            <p className="text-xs text-zinc-500">
+                                                {att.quiz?.category || "â€”"}
                                             </p>
                                         </td>
                                         <td className="px-5 py-4">
                                             {att.status === "in-progress" ? (
-                                                <span className="text-slate-400">—</span>
+                                                <span className="text-zinc-400">â€”</span>
                                             ) : (
                                                 <div>
-                                                    <span className="font-bold text-slate-900 dark:text-white">
+                                                    <span className="font-bold text-zinc-900 dark:text-white">
                                                         {att.percentage}%
                                                     </span>
-                                                    <span className="ml-1.5 text-xs text-slate-500">
+                                                    <span className="ml-1.5 text-xs text-zinc-500">
                                                         ({att.score}/{att.totalPoints})
                                                     </span>
                                                 </div>
                                             )}
                                         </td>
-                                        <td className="px-5 py-4 text-slate-600 dark:text-slate-300">
+                                        <td className="px-5 py-4 text-zinc-600 dark:text-zinc-300">
                                             {att.status === "in-progress"
-                                                ? "—"
+                                                ? "â€”"
                                                 : formatDuration(att.timeTakenSeconds)}
                                         </td>
                                         <td className="px-5 py-4">
@@ -137,7 +137,7 @@ export const HistoryPage = () => {
                                                 </Badge>
                                             )}
                                         </td>
-                                        <td className="px-5 py-4 text-xs text-slate-500">
+                                        <td className="px-5 py-4 text-xs text-zinc-500">
                                             {formatDateTime(att.submittedAt || att.startedAt)}
                                         </td>
                                         <td className="px-5 py-4 text-right">

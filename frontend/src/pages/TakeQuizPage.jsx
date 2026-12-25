@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from "react";
+﻿import { useEffect, useState, useCallback, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -205,10 +205,10 @@ export const TakeQuizPage = () => {
 
     if (loading) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
+            <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-[#09090B]">
                 <div className="flex flex-col items-center gap-3">
                     <Spinner className="h-8 w-8" />
-                    <p className="text-sm text-slate-500">Preparing your assessment room...</p>
+                    <p className="text-sm text-zinc-500">Preparing your assessment room...</p>
                 </div>
             </div>
         );
@@ -226,20 +226,20 @@ export const TakeQuizPage = () => {
     const isCriticalTime = remainingSeconds !== null && remainingSeconds < 60;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+        <div className="min-h-screen bg-zinc-50 dark:bg-[#09090B]">
             {/* Sticky Exam Header */}
-            <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+            <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-[#111113]/95">
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
                     <div className="min-w-0">
-                        <h1 className="truncate text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+                        <h1 className="truncate text-sm font-bold text-zinc-900 sm:text-base dark:text-white">
                             {attempt?.quiz?.title}
                         </h1>
-                        <div className="flex items-center gap-3 text-xs text-slate-500">
+                        <div className="flex items-center gap-3 text-xs text-zinc-500">
                             <span>
                                 {answeredCount}/{questions.length} answered
                             </span>
                             {saveState === "saving" && (
-                                <span className="inline-flex items-center gap-1 text-indigo-600">
+                                <span className="inline-flex items-center gap-1 text-blue-600">
                                     <Loader2 className="h-3 w-3 animate-spin" /> Saving...
                                 </span>
                             )}
@@ -259,7 +259,7 @@ export const TakeQuizPage = () => {
                                     ? "animate-pulse border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300"
                                     : isLowTime
                                       ? "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300"
-                                      : "border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100",
+                                      : "border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100",
                             )}
                         >
                             <Clock className="h-4 w-4" />
@@ -273,9 +273,9 @@ export const TakeQuizPage = () => {
                     </div>
                 </div>
                 {/* Thin progress bar */}
-                <div className="h-1 w-full bg-slate-100 dark:bg-slate-800">
+                <div className="h-1 w-full bg-zinc-100 dark:bg-zinc-800">
                     <div
-                        className="h-full bg-indigo-600 transition-all duration-300 dark:bg-indigo-500"
+                        className="h-full bg-blue-600 transition-all duration-300 dark:bg-blue-500"
                         style={{ width: `${progressPct}%` }}
                     />
                 </div>
@@ -305,12 +305,12 @@ export const TakeQuizPage = () => {
                     <div className="space-y-4 lg:col-span-3">
                         {currentQ && (
                             <Card className="p-6 sm:p-8">
-                                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+                                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800">
                                     <div className="flex items-center gap-2.5">
-                                        <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                                        <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
                                             Question {currentIndex + 1} of {questions.length}
                                         </span>
-                                        <Badge className="bg-slate-100 text-slate-600 border-slate-200 capitalize dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                                        <Badge className="bg-zinc-100 text-zinc-600 border-zinc-200 capitalize dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700">
                                             {currentQ.type === "multi-select"
                                                 ? "Multi-Select"
                                                 : currentQ.type === "true-false"
@@ -329,7 +329,7 @@ export const TakeQuizPage = () => {
                                             "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition",
                                             currentQ.flagged
                                                 ? "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300"
-                                                : "border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400",
+                                                : "border-zinc-200 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400",
                                         )}
                                     >
                                         <Flag className="h-3.5 w-3.5" />
@@ -337,12 +337,12 @@ export const TakeQuizPage = () => {
                                     </button>
                                 </div>
 
-                                <h2 className="mt-6 text-lg font-semibold leading-relaxed text-slate-900 sm:text-xl dark:text-white">
+                                <h2 className="mt-6 text-lg font-semibold leading-relaxed text-zinc-900 sm:text-xl dark:text-white">
                                     {currentQ.questionText}
                                 </h2>
 
                                 {currentQ.type === "multi-select" && (
-                                    <p className="mt-2 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                                    <p className="mt-2 text-xs font-medium text-blue-600 dark:text-blue-400">
                                         Select all options that apply.
                                     </p>
                                 )}
@@ -364,8 +364,8 @@ export const TakeQuizPage = () => {
                                                 className={cn(
                                                     "flex w-full items-center gap-4 rounded-xl border-2 p-4 text-left transition-all",
                                                     isSelected
-                                                        ? "border-indigo-600 bg-indigo-50/70 shadow-sm dark:border-indigo-400 dark:bg-indigo-500/15"
-                                                        : "border-slate-200 bg-white hover:border-indigo-200 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-800/60",
+                                                        ? "border-blue-600 bg-blue-50/70 shadow-sm dark:border-blue-400 dark:bg-blue-500/15"
+                                                        : "border-zinc-200 bg-white hover:border-blue-200 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#111113] dark:hover:border-zinc-700 dark:hover:bg-zinc-800/60",
                                                 )}
                                             >
                                                 <span
@@ -375,8 +375,8 @@ export const TakeQuizPage = () => {
                                                             ? "rounded-lg"
                                                             : "rounded-full",
                                                         isSelected
-                                                            ? "bg-indigo-600 text-white"
-                                                            : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
+                                                            ? "bg-blue-600 text-white"
+                                                            : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
                                                     )}
                                                 >
                                                     {isSelected &&
@@ -386,7 +386,7 @@ export const TakeQuizPage = () => {
                                                         letter
                                                     )}
                                                 </span>
-                                                <span className="text-sm font-medium text-slate-800 sm:text-base dark:text-slate-100">
+                                                <span className="text-sm font-medium text-zinc-800 sm:text-base dark:text-zinc-100">
                                                     {opt.text}
                                                 </span>
                                             </button>
@@ -395,7 +395,7 @@ export const TakeQuizPage = () => {
                                 </div>
 
                                 {/* Navigation Footer */}
-                                <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5 dark:border-slate-800">
+                                <div className="mt-8 flex items-center justify-between border-t border-zinc-100 pt-5 dark:border-zinc-800">
                                     <Button
                                         variant="secondary"
                                         disabled={currentIndex === 0}
@@ -405,8 +405,8 @@ export const TakeQuizPage = () => {
                                         Previous
                                     </Button>
 
-                                    <span className="hidden text-xs text-slate-400 sm:inline">
-                                        Tip: Use ← / → keys &amp; 1–4 to answer fast
+                                    <span className="hidden text-xs text-zinc-400 sm:inline">
+                                        Tip: Use â† / â†’ keys &amp; 1â€“4 to answer fast
                                     </span>
 
                                     {currentIndex < questions.length - 1 ? (
@@ -430,10 +430,10 @@ export const TakeQuizPage = () => {
 
                     {/* Question Navigator Palette */}
                     <Card className="h-fit p-5">
-                        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                        <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
                             Question Navigator
                         </h3>
-                        <p className="mt-0.5 text-xs text-slate-500">
+                        <p className="mt-0.5 text-xs text-zinc-500">
                             Jump directly to any question
                         </p>
 
@@ -448,29 +448,29 @@ export const TakeQuizPage = () => {
                                         className={cn(
                                             "relative flex h-10 w-full items-center justify-center rounded-lg border text-xs font-semibold transition",
                                             isCurrent
-                                                ? "border-indigo-600 bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-500/30"
+                                                ? "border-blue-600 bg-blue-600 text-white shadow-sm ring-2 ring-blue-500/30"
                                                 : q.flagged
                                                   ? "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300"
                                                   : answered
                                                     ? "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300"
-                                                    : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
+                                                    : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
                                         )}
                                     >
                                         {idx + 1}
                                         {q.flagged && (
-                                            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white dark:ring-slate-900" />
+                                            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white dark:ring-zinc-900" />
                                         )}
                                     </button>
                                 );
                             })}
                         </div>
 
-                        <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-slate-800">
+                        <div className="mt-5 space-y-2 border-t border-zinc-100 pt-4 text-xs text-zinc-500 dark:border-zinc-800">
                             <div className="flex items-center justify-between">
                                 <span className="flex items-center gap-2">
                                     <span className="h-3 w-3 rounded bg-emerald-400/70" /> Answered
                                 </span>
-                                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                                <span className="font-semibold text-zinc-700 dark:text-zinc-200">
                                     {answeredCount}
                                 </span>
                             </div>
@@ -478,16 +478,16 @@ export const TakeQuizPage = () => {
                                 <span className="flex items-center gap-2">
                                     <span className="h-3 w-3 rounded bg-amber-400/80" /> Flagged
                                 </span>
-                                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                                <span className="font-semibold text-zinc-700 dark:text-zinc-200">
                                     {flaggedCount}
                                 </span>
                             </div>
                             <div className="flex items-center justify-between">
                                 <span className="flex items-center gap-2">
-                                    <span className="h-3 w-3 rounded bg-slate-300 dark:bg-slate-700" />{" "}
+                                    <span className="h-3 w-3 rounded bg-zinc-300 dark:bg-zinc-700" />{" "}
                                     Unanswered
                                 </span>
-                                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                                <span className="font-semibold text-zinc-700 dark:text-zinc-200">
                                     {unansweredCount}
                                 </span>
                             </div>
@@ -509,22 +509,22 @@ export const TakeQuizPage = () => {
                 onClose={() => !submitting && setConfirmOpen(false)}
                 title="Submit your quiz?"
             >
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
                     Once submitted, you won&apos;t be able to change your answers for this attempt.
                 </p>
 
-                <div className="my-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center text-xs dark:bg-slate-800/60">
+                <div className="my-4 grid grid-cols-3 gap-2 rounded-xl bg-zinc-50 p-3 text-center text-xs dark:bg-zinc-800/60">
                     <div>
                         <p className="text-lg font-bold text-emerald-600">{answeredCount}</p>
-                        <p className="text-slate-500">Answered</p>
+                        <p className="text-zinc-500">Answered</p>
                     </div>
                     <div>
                         <p className="text-lg font-bold text-amber-600">{flaggedCount}</p>
-                        <p className="text-slate-500">Flagged</p>
+                        <p className="text-zinc-500">Flagged</p>
                     </div>
                     <div>
                         <p className="text-lg font-bold text-rose-600">{unansweredCount}</p>
-                        <p className="text-slate-500">Unanswered</p>
+                        <p className="text-zinc-500">Unanswered</p>
                     </div>
                 </div>
 

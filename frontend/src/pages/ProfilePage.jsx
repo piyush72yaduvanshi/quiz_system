@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import toast from "react-hot-toast";
 import { ShieldCheck, UserCircle } from "lucide-react";
 import api, { getErrorMessage } from "../lib/api";
@@ -58,24 +58,24 @@ export const ProfilePage = () => {
     return (
         <div className="mx-auto max-w-3xl space-y-6">
             <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
                     Profile &amp; Security
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                     Manage your personal details and account password.
                 </p>
             </div>
 
             <Card className="p-6">
                 <div className="mb-6 flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-bold text-white shadow-sm">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white shadow-sm">
                         {getInitials(user?.name)}
                     </div>
                     <div>
-                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
                             {user?.name}
                         </h2>
-                        <p className="text-sm text-slate-500">{user?.email}</p>
+                        <p className="text-sm text-zinc-500">{user?.email}</p>
                         <div className="mt-1 flex items-center gap-2">
                             <Badge className={roleBadgeStyles[user?.role]}>
                                 {roleLabels[user?.role]}
@@ -90,8 +90,8 @@ export const ProfilePage = () => {
                 </div>
 
                 <form onSubmit={handleUpdateProfile} className="space-y-4">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-                        <UserCircle className="h-4 w-4 text-indigo-600" />
+                    <div className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-white">
+                        <UserCircle className="h-4 w-4 text-blue-600" />
                         Personal Details
                     </div>
                     <Input
@@ -108,8 +108,8 @@ export const ProfilePage = () => {
 
             <Card className="p-6">
                 <form onSubmit={handleChangePassword} className="space-y-4">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-                        <ShieldCheck className="h-4 w-4 text-indigo-600" />
+                    <div className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-white">
+                        <ShieldCheck className="h-4 w-4 text-blue-600" />
                         Change Password
                     </div>
                     <Input
