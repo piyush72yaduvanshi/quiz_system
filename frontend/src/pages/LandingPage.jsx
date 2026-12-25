@@ -132,7 +132,7 @@ const LiveExamPreview = () => {
     const picked = DEMO_QUESTION.options.find((o) => o.id === selected);
 
     return (
-        <div className="relative mx-auto w-full max-w-[520px] animate-float-slow">
+        <div className="relative mx-auto w-full max-w-[520px] transition-transform duration-300 hover:-translate-y-0.5">
             <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-20px_rgba(9,9,11,0.12)] dark:border-zinc-800 dark:bg-[#111113] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]">
                 {/* Chrome bar */}
                 <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-4 py-3 dark:border-zinc-800/80 dark:bg-zinc-900/60">
