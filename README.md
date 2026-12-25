@@ -1,5 +1,7 @@
 # QuizMaster — Full-Stack Online Quiz & Assessment System
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](./LICENSE)
+
 A robust, modern full-stack quiz platform built with **Node.js, Express 5, MongoDB (Mongoose 8)** on the backend and **React 19, Vite, Tailwind CSS v4, Recharts, Lucide Icons** on the frontend.
 
 ## Key Features
@@ -55,3 +57,9 @@ Vite automatically proxies `/api` requests to `http://localhost:8080`.
 | **Admin** | `admin@quizsystem.edu` | `Password@123` |
 | **Instructor** | `mentor@quizsystem.edu` | `Password@123` |
 | **Student** | `student@quizsystem.edu` | `Password@123` |
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+
+Copyright © 2026 **Piyush Yadav**.
