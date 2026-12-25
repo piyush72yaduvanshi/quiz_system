@@ -5,7 +5,6 @@ import { ApiError } from "../utils/api-error.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { asyncHandler } from "../utils/async-handler.js";
 
-// GET /api/v1/admin/overview
 const getOverview = asyncHandler(async (req, res) => {
     const [totalUsers, students, mentors, admins, totalQuizzes, publishedQuizzes, totalAttempts] =
         await Promise.all([
@@ -37,7 +36,6 @@ const getOverview = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/admin/users
 const getUsers = asyncHandler(async (req, res) => {
     const { search = "", role = "" } = req.query;
     const filter = {};
@@ -57,7 +55,6 @@ const getUsers = asyncHandler(async (req, res) => {
     );
 });
 
-// PATCH /api/v1/admin/users/:id/role
 const updateUserRole = asyncHandler(async (req, res) => {
     const { role } = req.body;
     if (!["user", "mentor", "admin"].includes(role)) {
@@ -82,7 +79,6 @@ const updateUserRole = asyncHandler(async (req, res) => {
     );
 });
 
-// PATCH /api/v1/admin/users/:id/status
 const updateUserStatus = asyncHandler(async (req, res) => {
     const { isActive } = req.body;
     if (typeof isActive !== "boolean") {

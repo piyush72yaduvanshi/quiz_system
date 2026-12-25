@@ -223,7 +223,6 @@ const formatAttemptResult = (attempt, quiz, isManager = false) => {
     };
 };
 
-// POST /api/v1/attempts/start/:quizId
 const startAttempt = asyncHandler(async (req, res) => {
     const quiz = await Quiz.findById(req.params.quizId);
     if (!quiz) {
@@ -253,7 +252,6 @@ const startAttempt = asyncHandler(async (req, res) => {
         }
     }
 
-    // Resume active in-progress attempt if exists
     const activeAttempt = await Attempt.findOne({
         quiz: quiz._id,
         user: req.user._id,
@@ -277,7 +275,6 @@ const startAttempt = asyncHandler(async (req, res) => {
         }
     }
 
-    // Check attempt limits
     if (!isManager && quiz.maxAttempts > 0) {
         const completedCount = await Attempt.countDocuments({
             quiz: quiz._id,
@@ -300,7 +297,7 @@ const startAttempt = asyncHandler(async (req, res) => {
     const optionOrder = {};
     for (const q of quiz.questions) {
         const optIds = q.options.map((o) => o._id);
-        // Never shuffle True/False options so True stays before False
+
         const shouldShuffle = quiz.shuffleOptions && q.type !== "true-false";
         optionOrder[q._id.toString()] = shouldShuffle
             ? shuffleArray(optIds)
@@ -336,7 +333,6 @@ const startAttempt = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/attempts/:attemptId
 const getAttempt = asyncHandler(async (req, res) => {
     const attempt = await Attempt.findById(req.params.attemptId).populate(
         "user",
@@ -361,7 +357,6 @@ const getAttempt = asyncHandler(async (req, res) => {
         throw new ApiError(403, "Not authorized to view this attempt");
     }
 
-    // Auto-submit if expired
     if (
         attempt.status === "in-progress" &&
         Date.now() >= attempt.expiresAt.getTime()
@@ -394,7 +389,6 @@ const getAttempt = asyncHandler(async (req, res) => {
     );
 });
 
-// PATCH /api/v1/attempts/:attemptId/answer
 const saveAnswer = asyncHandler(async (req, res) => {
     const { questionId, selectedOptionIds, flagged, incrementTabSwitch } =
         req.body;
@@ -417,7 +411,6 @@ const saveAnswer = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Associated quiz not found");
     }
 
-    // If time expired, auto-submit immediately
     if (Date.now() >= attempt.expiresAt.getTime()) {
         gradeAttempt(attempt, quiz, true);
         await attempt.save();
@@ -489,7 +482,6 @@ const saveAnswer = asyncHandler(async (req, res) => {
     );
 });
 
-// POST /api/v1/attempts/:attemptId/submit
 const submitAttempt = asyncHandler(async (req, res) => {
     const attempt = await Attempt.findById(req.params.attemptId);
     if (!attempt) {
@@ -533,7 +525,6 @@ const submitAttempt = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/attempts/my
 const getMyAttempts = asyncHandler(async (req, res) => {
     const attempts = await Attempt.find({ user: req.user._id })
         .populate("quiz", "title category difficulty passingScore timeLimitMinutes")
@@ -548,7 +539,6 @@ const getMyAttempts = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/attempts/dashboard-stats
 const getDashboardStats = asyncHandler(async (req, res) => {
     const userId = req.user._id;
     const role = req.user.role;

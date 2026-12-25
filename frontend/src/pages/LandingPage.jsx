@@ -134,7 +134,7 @@ const LiveExamPreview = () => {
     return (
         <div className="relative mx-auto w-full max-w-[520px] transition-transform duration-300 hover:-translate-y-0.5">
             <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-20px_rgba(9,9,11,0.12)] dark:border-zinc-800 dark:bg-[#111113] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]">
-                {/* Chrome bar */}
+
                 <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-4 py-3 dark:border-zinc-800/80 dark:bg-zinc-900/60">
                     <div className="flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
@@ -150,7 +150,6 @@ const LiveExamPreview = () => {
                     </div>
                 </div>
 
-                {/* Progress hairline */}
                 <div className="h-[2px] w-full bg-zinc-100 dark:bg-zinc-800">
                     <div
                         className="h-full bg-blue-600 transition-all duration-500 dark:bg-blue-500"
@@ -267,7 +266,7 @@ export const LandingPage = () => {
 
     return (
         <div className="min-h-screen bg-[#FAFAFA] text-zinc-950 dark:bg-[#09090B] dark:text-zinc-50">
-            {/* Navbar */}
+
             <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-[#FAFAFA]/80 backdrop-blur-lg dark:border-zinc-800/70 dark:bg-[#09090B]/80">
                 <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
                     <Link to="/" className="flex items-center gap-2 font-bold tracking-tight">
@@ -345,7 +344,6 @@ export const LandingPage = () => {
                 )}
             </header>
 
-            {/* HERO */}
             <section className="relative overflow-hidden border-b border-zinc-200/70 dark:border-zinc-800/70">
                 <div className="bg-subtle-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_20%,#000_55%,transparent_100%)]" />
                 <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-24">
@@ -396,7 +394,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* METRIC STRIP */}
             <section className="border-b border-zinc-200/70 bg-white dark:border-zinc-800/70 dark:bg-[#0C0C0E]">
                 <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-zinc-100 md:grid-cols-4 dark:divide-zinc-800/80">
                     {[
@@ -417,7 +414,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* BENTO FEATURES */}
             <section id="features" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
                 <div className="mb-12 max-w-xl">
                     <p className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
@@ -528,7 +524,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* WORKFLOW */}
             <section
                 id="workflow"
                 className="border-y border-zinc-200/70 bg-white py-20 dark:border-zinc-800/70 dark:bg-[#0C0C0E]"
@@ -586,7 +581,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* ROLES */}
             <section id="roles" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
                 <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
@@ -652,7 +646,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* STACK STRIP */}
             <section className="border-y border-zinc-200/70 bg-white py-10 dark:border-zinc-800/70 dark:bg-[#0C0C0E]">
                 <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-4 px-4 text-xs font-medium text-zinc-500 sm:px-6 dark:text-zinc-400">
                     {[
@@ -674,7 +667,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* FAQ */}
             <section id="faq" className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
                 <h2 className="mb-8 text-center text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
                     Frequently asked questions
@@ -708,7 +700,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* FINAL CTA */}
             <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
                 <div className="relative overflow-hidden rounded-3xl border border-zinc-900 bg-zinc-950 px-6 py-16 text-center text-white dark:border-zinc-800 dark:bg-[#111113]">
                     <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-20" />
@@ -743,7 +734,6 @@ export const LandingPage = () => {
                 </div>
             </section>
 
-            {/* FOOTER */}
             <footer className="border-t border-zinc-200/80 bg-white dark:border-zinc-800/80 dark:bg-[#09090B]">
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-500 sm:flex-row sm:px-6 dark:text-zinc-400">
                     <div className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-white">

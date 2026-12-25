@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }) => {
         try {
             await api.post("/auth/logout");
         } catch {
-            // ignore logout errors
+
         } finally {
             localStorage.removeItem("qm_token");
             setUser(null);

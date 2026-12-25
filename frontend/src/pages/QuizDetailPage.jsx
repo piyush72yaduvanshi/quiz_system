@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -86,7 +86,7 @@ export const QuizDetailPage = () => {
             </Link>
 
             <div className="grid gap-6 lg:grid-cols-3">
-                {/* Main overview */}
+
                 <div className="space-y-6 lg:col-span-2">
                     <Card className="p-6">
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -151,7 +151,6 @@ export const QuizDetailPage = () => {
                             })}
                         </div>
 
-                        {/* Instructions */}
                         <div className="mt-6 rounded-xl border border-amber-200/80 bg-amber-50/70 p-4 dark:border-amber-500/20 dark:bg-amber-500/10">
                             <h3 className="text-sm font-semibold text-amber-900 dark:text-amber-300">
                                 Assessment Rules
@@ -210,7 +209,6 @@ export const QuizDetailPage = () => {
                         </div>
                     </Card>
 
-                    {/* My previous attempts */}
                     {quiz.myAttempts && quiz.myAttempts.length > 0 && (
                         <Card className="p-5">
                             <h2 className="mb-3 text-base font-semibold text-zinc-900 dark:text-white">
@@ -267,7 +265,6 @@ export const QuizDetailPage = () => {
                     )}
                 </div>
 
-                {/* Leaderboard */}
                 <Card className="h-fit p-5">
                     <div className="mb-4 flex items-center gap-2">
                         <Trophy className="h-5 w-5 text-amber-500" />

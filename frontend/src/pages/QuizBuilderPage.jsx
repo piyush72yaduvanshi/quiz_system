@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -43,7 +43,7 @@ export const QuizBuilderPage = () => {
 
     const [loading, setLoading] = useState(isEdit);
     const [saving, setSaving] = useState(false);
-    const [tab, setTab] = useState("details"); // details | questions
+    const [tab, setTab] = useState("details");
 
     const [quiz, setQuiz] = useState({
         title: "",
@@ -273,7 +273,6 @@ export const QuizBuilderPage = () => {
                 </div>
             </div>
 
-            {/* Tabs */}
             <div className="flex gap-2 border-b border-zinc-200 dark:border-zinc-800">
                 <button
                     onClick={() => setTab("details")}

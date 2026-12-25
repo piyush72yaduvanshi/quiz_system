@@ -381,7 +381,6 @@ async function seed() {
             if (!firstQuiz) firstQuiz = existing;
         }
 
-        // Add one sample completed attempt for the demo student so dashboard charts look rich
         if (firstQuiz) {
             const existingAttempt = await Attempt.findOne({
                 quiz: firstQuiz._id,
@@ -392,7 +391,7 @@ async function seed() {
                     const correctIds = q.options
                         .filter((o) => o.isCorrect)
                         .map((o) => o._id);
-                    const gotRight = idx !== 2; // 4 out of 5 right
+                    const gotRight = idx !== 2;
                     return {
                         questionId: q._id,
                         selectedOptionIds: gotRight

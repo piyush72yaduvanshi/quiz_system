@@ -43,7 +43,7 @@ function App() {
                     />
 
                     <Routes>
-                        {/* Public routes */}
+
                         <Route path="/" element={<LandingPage />} />
                         <Route path="/login" element={<LoginPage />} />
                         <Route path="/register" element={<RegisterPage />} />
@@ -54,7 +54,6 @@ function App() {
                             element={<ResetPasswordPage />}
                         />
 
-                        {/* Distraction-free live exam room */}
                         <Route
                             path="/attempts/:attemptId/take"
                             element={
@@ -64,7 +63,6 @@ function App() {
                             }
                         />
 
-                        {/* Authenticated App Shell */}
                         <Route
                             element={
                                 <ProtectedRoute>
@@ -79,7 +77,6 @@ function App() {
                             <Route path="/attempts/:attemptId/result" element={<ResultPage />} />
                             <Route path="/profile" element={<ProfilePage />} />
 
-                            {/* Instructor & Admin Studio */}
                             <Route
                                 path="/studio"
                                 element={
@@ -113,7 +110,6 @@ function App() {
                                 }
                             />
 
-                            {/* Admin only */}
                             <Route
                                 path="/admin/users"
                                 element={

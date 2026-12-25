@@ -67,7 +67,7 @@ userSchema.methods.comparePassword = async function (candidatePassword) {
 userSchema.methods.generateOTP = function () {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     this.otp = crypto.createHash("sha256").update(otp).digest("hex");
-    this.otpExpires = Date.now() + 10 * 60 * 1000; // 10 minutes
+    this.otpExpires = Date.now() + 10 * 60 * 1000;
     this.otpAttempts = 0;
     return otp;
 };
@@ -89,7 +89,7 @@ userSchema.methods.generatePasswordResetToken = function () {
         .createHash("sha256")
         .update(resetToken)
         .digest("hex");
-    this.passwordResetExpires = Date.now() + 10 * 60 * 1000; // 10 minutes
+    this.passwordResetExpires = Date.now() + 10 * 60 * 1000;
     return resetToken;
 };
 

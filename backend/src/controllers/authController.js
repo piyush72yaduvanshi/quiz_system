@@ -48,7 +48,6 @@ const register = asyncHandler(async (req, res) => {
         throw new ApiError(400, "User already exists with this email");
     }
 
-    // Never allow public self-registration as admin
     const safeRole = role === "mentor" ? "mentor" : "user";
 
     const user = await User.create({

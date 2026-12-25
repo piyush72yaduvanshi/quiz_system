@@ -78,7 +78,6 @@ export const sendOTPEmail = async (email, name, otp) => {
         const emailBody = mailGenerator.generate(emailContent);
         const emailText = mailGenerator.generatePlaintext(emailContent);
 
-        // Send email
         const mailOptions = {
             from: getFromAddress(),
             to: email,

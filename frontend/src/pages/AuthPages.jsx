@@ -16,7 +16,7 @@ import { Button, Input } from "../components/ui";
 
 const AuthShell = ({ title, subtitle, children }) => (
     <div className="grid min-h-screen bg-[#FAFAFA] lg:grid-cols-2 dark:bg-[#09090B]">
-        {/* Architectural Obsidian Left Panel */}
+
         <div className="relative hidden flex-col justify-between overflow-hidden border-r border-zinc-800 bg-zinc-950 p-12 text-white lg:flex">
             <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-25" />
 
@@ -55,7 +55,6 @@ const AuthShell = ({ title, subtitle, children }) => (
             </div>
         </div>
 
-        {/* Form Panel */}
         <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16">
             <div className="mx-auto w-full max-w-[400px]">
                 <Link

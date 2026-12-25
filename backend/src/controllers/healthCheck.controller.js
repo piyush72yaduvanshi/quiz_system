@@ -13,7 +13,7 @@ const pingRedis = () =>
             host = parsed.hostname || host;
             port = Number(parsed.port) || port;
         } catch {
-            // fallback to defaults
+
         }
 
         const socket = new net.Socket();

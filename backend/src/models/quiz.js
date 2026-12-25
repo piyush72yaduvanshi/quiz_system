@@ -98,7 +98,7 @@ const quizSchema = new mongoose.Schema(
         maxAttempts: {
             type: Number,
             default: 3,
-            min: [0, "Max attempts cannot be negative"], // 0 = unlimited
+            min: [0, "Max attempts cannot be negative"],
         },
         shuffleQuestions: {
             type: Boolean,

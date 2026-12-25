@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import {
     Search,
@@ -63,7 +63,6 @@ export const QuizzesPage = () => {
                 </div>
             </div>
 
-            {/* Filters */}
             <Card className="p-4">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center">
                     <div className="relative flex-1">
@@ -109,7 +108,6 @@ export const QuizzesPage = () => {
                 )}
             </Card>
 
-            {/* Quiz Grid */}
             {loading ? (
                 <div className="flex h-48 items-center justify-center">
                     <Spinner className="h-8 w-8" />

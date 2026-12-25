@@ -93,7 +93,7 @@ export const AppLayout = () => {
 
     const renderSidebar = () => (
         <div className="flex h-full flex-col">
-            {/* Brand */}
+
             <div className="flex h-14 items-center justify-between border-b border-zinc-200/80 px-4 dark:border-zinc-800/80">
                 <Link
                     to="/dashboard"
@@ -113,7 +113,6 @@ export const AppLayout = () => {
                 </button>
             </div>
 
-            {/* Navigation */}
             <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
                 <div>
                     <p className="mb-1.5 px-2.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
@@ -145,7 +144,6 @@ export const AppLayout = () => {
                 </div>
             </nav>
 
-            {/* User card */}
             <div className="border-t border-zinc-200/80 p-3 dark:border-zinc-800/80">
                 <div className="flex items-center gap-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-2.5 dark:border-zinc-800 dark:bg-zinc-900/70">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-[11px] font-semibold text-white dark:bg-zinc-100 dark:text-zinc-950">
@@ -173,12 +171,11 @@ export const AppLayout = () => {
 
     return (
         <div className="flex min-h-screen bg-[#FAFAFA] dark:bg-[#09090B]">
-            {/* Desktop sidebar */}
+
             <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-zinc-200/80 bg-white lg:block dark:border-zinc-800/80 dark:bg-[#0C0C0E]">
                 {renderSidebar()}
             </aside>
 
-            {/* Mobile drawer */}
             {sidebarOpen && (
                 <div className="fixed inset-0 z-40 lg:hidden">
                     <div
@@ -191,7 +188,6 @@ export const AppLayout = () => {
                 </div>
             )}
 
-            {/* Main area */}
             <div className="flex flex-1 flex-col lg:pl-60">
                 <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-zinc-200/80 bg-white/80 px-4 backdrop-blur-md sm:px-6 lg:px-8 dark:border-zinc-800/80 dark:bg-[#09090B]/80">
                     <div className="flex items-center gap-3">

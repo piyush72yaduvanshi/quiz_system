@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -25,7 +25,7 @@ export const TakeQuizPage = () => {
     const [questions, setQuestions] = useState([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [remainingSeconds, setRemainingSeconds] = useState(null);
-    const [saveState, setSaveState] = useState("idle"); // idle | saving | saved
+    const [saveState, setSaveState] = useState("idle");
     const [tabSwitches, setTabSwitches] = useState(0);
     const [showTabWarning, setShowTabWarning] = useState(false);
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -34,7 +34,6 @@ export const TakeQuizPage = () => {
 
     const submittedRef = useRef(false);
 
-    // Load attempt
     useEffect(() => {
         const load = async () => {
             try {
@@ -58,7 +57,6 @@ export const TakeQuizPage = () => {
         load();
     }, [attemptId, navigate]);
 
-    // Submit function
     const handleSubmit = useCallback(
         async (isAuto = false) => {
             if (submittedRef.current) return;
@@ -85,7 +83,6 @@ export const TakeQuizPage = () => {
         [attemptId, navigate],
     );
 
-    // Countdown timer
     useEffect(() => {
         if (remainingSeconds === null || submitting) return;
         if (remainingSeconds <= 0) {
@@ -106,7 +103,6 @@ export const TakeQuizPage = () => {
         return () => clearInterval(timer);
     }, [remainingSeconds, submitting, handleSubmit]);
 
-    // Tab-switch proctoring
     useEffect(() => {
         const onVisibilityChange = () => {
             if (document.hidden && !submittedRef.current && attempt) {
@@ -121,7 +117,6 @@ export const TakeQuizPage = () => {
         return () => document.removeEventListener("visibilitychange", onVisibilityChange);
     }, [attemptId, attempt]);
 
-    // Autosave helper
     const persistAnswer = useCallback(
         async (questionId, selectedOptionIds, flagged) => {
             setSaveState("saving");
@@ -181,7 +176,6 @@ export const TakeQuizPage = () => {
         });
     };
 
-    // Keyboard shortcuts: Left/Right arrows + 1-4 option selection
     useEffect(() => {
         const onKeyDown = (e) => {
             if (confirmOpen || questions.length === 0) return;
@@ -227,7 +221,7 @@ export const TakeQuizPage = () => {
 
     return (
         <div className="min-h-screen bg-zinc-50 dark:bg-[#09090B]">
-            {/* Sticky Exam Header */}
+
             <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-[#111113]/95">
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
                     <div className="min-w-0">
@@ -272,7 +266,7 @@ export const TakeQuizPage = () => {
                         </Button>
                     </div>
                 </div>
-                {/* Thin progress bar */}
+
                 <div className="h-1 w-full bg-zinc-100 dark:bg-zinc-800">
                     <div
                         className="h-full bg-blue-600 transition-all duration-300 dark:bg-blue-500"
@@ -301,7 +295,7 @@ export const TakeQuizPage = () => {
                 )}
 
                 <div className="grid gap-6 lg:grid-cols-4">
-                    {/* Active Question */}
+
                     <div className="space-y-4 lg:col-span-3">
                         {currentQ && (
                             <Card className="p-6 sm:p-8">
@@ -394,7 +388,6 @@ export const TakeQuizPage = () => {
                                     })}
                                 </div>
 
-                                {/* Navigation Footer */}
                                 <div className="mt-8 flex items-center justify-between border-t border-zinc-100 pt-5 dark:border-zinc-800">
                                     <Button
                                         variant="secondary"
@@ -428,7 +421,6 @@ export const TakeQuizPage = () => {
                         )}
                     </div>
 
-                    {/* Question Navigator Palette */}
                     <Card className="h-fit p-5">
                         <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
                             Question Navigator
@@ -503,7 +495,6 @@ export const TakeQuizPage = () => {
                 </div>
             </main>
 
-            {/* Submit Confirmation Modal */}
             <Modal
                 open={confirmOpen}
                 onClose={() => !submitting && setConfirmOpen(false)}

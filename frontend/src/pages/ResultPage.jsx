@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -78,7 +78,6 @@ export const ResultPage = () => {
                 </div>
             </div>
 
-            {/* Hero Score Summary */}
             <Card className="p-6 sm:p-8">
                 <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
                     <div className="space-y-3 text-center md:text-left">
@@ -148,7 +147,6 @@ export const ResultPage = () => {
                         </div>
                     </div>
 
-                    {/* Circular Score Ring */}
                     <div className="relative flex h-36 w-36 shrink-0 items-center justify-center">
                         <svg className="h-36 w-36 -rotate-90" viewBox="0 0 136 136">
                             <circle
@@ -190,7 +188,6 @@ export const ResultPage = () => {
                 </div>
             </Card>
 
-            {/* Detailed Question Review */}
             {result.canReview && result.review?.length > 0 ? (
                 <div className="space-y-4">
                     <div className="flex items-center gap-2">

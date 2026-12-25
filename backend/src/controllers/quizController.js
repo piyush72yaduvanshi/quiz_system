@@ -120,7 +120,6 @@ const sanitizeQuizSummary = (quiz, extra = {}) => {
     };
 };
 
-// GET /api/v1/quizzes
 const getQuizzes = asyncHandler(async (req, res) => {
     const {
         search = "",
@@ -178,7 +177,6 @@ const getQuizzes = asyncHandler(async (req, res) => {
         .populate("createdBy", "name email role")
         .sort({ createdAt: -1 });
 
-    // Fetch current user's attempts for these quizzes
     const quizIds = quizzes.map((q) => q._id);
     const userAttempts = await Attempt.find({
         user: req.user._id,
@@ -210,7 +208,6 @@ const getQuizzes = asyncHandler(async (req, res) => {
         }
     }
 
-    // Fetch submission counts for managers
     let submissionCounts = new Map();
     if (["mentor", "admin"].includes(req.user.role)) {
         const agg = await Attempt.aggregate([
@@ -269,7 +266,6 @@ const getQuizzes = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/quizzes/categories
 const getCategories = asyncHandler(async (req, res) => {
     const filter = req.user.role === "user" ? { isPublished: true } : {};
     const categories = await Quiz.distinct("category", filter);
@@ -282,7 +278,6 @@ const getCategories = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/quizzes/:id
 const getQuizById = asyncHandler(async (req, res) => {
     const quiz = await Quiz.findById(req.params.id).populate(
         "createdBy",
@@ -298,7 +293,6 @@ const getQuizById = asyncHandler(async (req, res) => {
         throw new ApiError(403, "This quiz is not published yet");
     }
 
-    // If manager explicitly requests edit mode, include full questions with answers
     if (manager && req.query.includeAnswers === "true") {
         return res
             .status(200)
@@ -341,7 +335,6 @@ const getQuizById = asyncHandler(async (req, res) => {
     );
 });
 
-// POST /api/v1/quizzes
 const createQuiz = asyncHandler(async (req, res) => {
     const {
         title,
@@ -403,7 +396,6 @@ const createQuiz = asyncHandler(async (req, res) => {
     );
 });
 
-// PUT /api/v1/quizzes/:id
 const updateQuiz = asyncHandler(async (req, res) => {
     const quiz = await Quiz.findById(req.params.id);
     if (!quiz) {
@@ -484,7 +476,6 @@ const updateQuiz = asyncHandler(async (req, res) => {
     );
 });
 
-// PATCH /api/v1/quizzes/:id/publish
 const togglePublishQuiz = asyncHandler(async (req, res) => {
     const quiz = await Quiz.findById(req.params.id);
     if (!quiz) {
@@ -519,7 +510,6 @@ const togglePublishQuiz = asyncHandler(async (req, res) => {
     );
 });
 
-// DELETE /api/v1/quizzes/:id
 const deleteQuiz = asyncHandler(async (req, res) => {
     const quiz = await Quiz.findById(req.params.id);
     if (!quiz) {
@@ -538,7 +528,6 @@ const deleteQuiz = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/quizzes/:id/leaderboard
 const getQuizLeaderboard = asyncHandler(async (req, res) => {
     const quiz = await Quiz.findById(req.params.id).select(
         "title isPublished createdBy",
@@ -613,7 +602,6 @@ const getQuizLeaderboard = asyncHandler(async (req, res) => {
     );
 });
 
-// GET /api/v1/quizzes/:id/analytics
 const getQuizAnalytics = asyncHandler(async (req, res) => {
     const quiz = await Quiz.findById(req.params.id);
     if (!quiz) {
@@ -652,7 +640,6 @@ const getQuizAnalytics = asyncHandler(async (req, res) => {
           )
         : 0;
 
-    // Score distribution buckets
     const buckets = [
         { range: "0-20%", count: 0 },
         { range: "21-40%", count: 0 },
@@ -668,7 +655,6 @@ const getQuizAnalytics = asyncHandler(async (req, res) => {
         else buckets[4].count += 1;
     }
 
-    // Per-question accuracy
     const questionStats = quiz.questions.map((q, idx) => {
         let correct = 0;
         let answered = 0;

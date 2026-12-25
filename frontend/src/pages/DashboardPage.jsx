@@ -95,7 +95,7 @@ export const DashboardPage = () => {
 
     return (
         <div className="space-y-6">
-            {/* Editorial Minimal Header */}
+
             <div className="flex flex-col justify-between gap-4 border-b border-zinc-200/80 pb-6 sm:flex-row sm:items-end dark:border-zinc-800/80">
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-[26px] dark:text-white">
@@ -125,7 +125,6 @@ export const DashboardPage = () => {
                 </div>
             </div>
 
-            {/* Admin Overview Strip */}
             {isAdmin && admin && (
                 <div className="grid gap-4 sm:grid-cols-3">
                     <StatCard

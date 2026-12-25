@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import {
@@ -70,7 +70,6 @@ export const QuizAnalyticsPage = () => {
                 </Link>
             </div>
 
-            {/* Summary KPIs */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                     { icon: Users, label: "Total Submissions", value: summary.totalAttempts },
@@ -151,7 +150,6 @@ export const QuizAnalyticsPage = () => {
                 </Card>
             </div>
 
-            {/* Submissions table */}
             <Card className="overflow-hidden">
                 <div className="border-b border-zinc-100 px-5 py-4 dark:border-zinc-800">
                     <h2 className="text-base font-semibold text-zinc-900 dark:text-white">
