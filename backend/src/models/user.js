@@ -124,7 +124,12 @@ userSchema.methods.toJSON = function () {
     const user = this.toObject();
     delete user.password;
     delete user.otp;
+    delete user.otpExpires;
+    delete user.otpAttempts;
     delete user.passwordResetToken;
+    delete user.passwordResetExpires;
+    delete user.loginAttempts;
+    delete user.lockUntil;
     return user;
 };
 

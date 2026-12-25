@@ -18,14 +18,13 @@ const generateToken = (id) => {
 
 const sendTokenResponse = (user, statusCode, res, message) => {
     const token = generateToken(user._id);
+    const cookieExpireDays = Number(process.env.JWT_COOKIE_EXPIRE) || 7;
 
     const options = {
-        expires: new Date(
-            Date.now() + process.env.JWT_COOKIE_EXPIRE * 24 * 60 * 60 * 1000,
-        ),
+        expires: new Date(Date.now() + cookieExpireDays * 24 * 60 * 60 * 1000),
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     };
 
     res.status(statusCode)
@@ -36,22 +35,41 @@ const sendTokenResponse = (user, statusCode, res, message) => {
 const register = asyncHandler(async (req, res) => {
     const { name, email, password, role } = req.body;
 
-    const existingUser = await User.findOne({ email });
+    if (!name || !email || !password) {
+        throw new ApiError(400, "Name, email, and password are required");
+    }
+
+    if (password.length < 6) {
+        throw new ApiError(400, "Password must be at least 6 characters long");
+    }
+
+    const existingUser = await User.findOne({ email: email.toLowerCase() });
     if (existingUser) {
         throw new ApiError(400, "User already exists with this email");
     }
+
+    // Never allow public self-registration as admin
+    const safeRole = role === "mentor" ? "mentor" : "user";
 
     const user = await User.create({
         name,
         email,
         password,
-        role: role || "user",
+        role: safeRole,
     });
 
     const otp = user.generateOTP();
     await user.save();
 
-    await sendOTPEmail(user.email, user.name, otp);
+    let emailSent = true;
+    try {
+        await sendOTPEmail(user.email, user.name, otp);
+    } catch (error) {
+        emailSent = false;
+        console.error(
+            `[DEV OTP FALLBACK] SMTP failed for ${user.email}. OTP: ${otp} | Reason: ${error.message}`,
+        );
+    }
 
     res.status(201).json(
         new ApiResponse(
@@ -60,8 +78,11 @@ const register = asyncHandler(async (req, res) => {
                 userId: user._id,
                 email: user.email,
                 needsEmailVerification: true,
+                emailSent,
             },
-            "User registered successfully. Please verify your email with the OTP sent.",
+            emailSent
+                ? "User registered successfully. Please verify your email with the OTP sent."
+                : "User registered successfully. Email delivery failed—check server logs for your OTP.",
         ),
     );
 });
@@ -104,7 +125,13 @@ const verifyEmail = asyncHandler(async (req, res) => {
     user.otpAttempts = 0;
     await user.save();
 
-    await sendWelcomeEmail(user.email, user.name);
+    try {
+        await sendWelcomeEmail(user.email, user.name);
+    } catch (error) {
+        console.error(
+            `[EMAIL WARNING] Welcome email failed for ${user.email}: ${error.message}`,
+        );
+    }
 
     sendTokenResponse(user, 200, res, "Email verified successfully");
 });
@@ -116,7 +143,7 @@ const resendOTP = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Email is required");
     }
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.toLowerCase() });
     if (!user) {
         throw new ApiError(404, "User not found");
     }
@@ -128,7 +155,13 @@ const resendOTP = asyncHandler(async (req, res) => {
     const otp = user.generateOTP();
     await user.save();
 
-    await sendOTPEmail(user.email, user.name, otp);
+    try {
+        await sendOTPEmail(user.email, user.name, otp);
+    } catch (error) {
+        console.error(
+            `[DEV OTP FALLBACK] SMTP failed for ${user.email}. OTP: ${otp} | Reason: ${error.message}`,
+        );
+    }
 
     res.status(200).json(
         new ApiResponse(200, { email: user.email }, "OTP sent successfully"),
@@ -167,7 +200,13 @@ const login = asyncHandler(async (req, res) => {
     if (!user.isEmailVerified) {
         const otp = user.generateOTP();
         await user.save();
-        await sendOTPEmail(user.email, user.name, otp);
+        try {
+            await sendOTPEmail(user.email, user.name, otp);
+        } catch (error) {
+            console.error(
+                `[DEV OTP FALLBACK] SMTP failed for ${user.email}. OTP: ${otp} | Reason: ${error.message}`,
+            );
+        }
 
         return res.status(200).json(
             new ApiResponse(
@@ -207,7 +246,13 @@ const forgotPassword = asyncHandler(async (req, res) => {
     const resetToken = user.generatePasswordResetToken();
     await user.save({ validateBeforeSave: false });
 
-    await sendPasswordResetEmail(user.email, user.name, resetToken);
+    try {
+        await sendPasswordResetEmail(user.email, user.name, resetToken);
+    } catch (error) {
+        console.error(
+            `[DEV RESET FALLBACK] SMTP failed for ${user.email}. Token: ${resetToken} | Reason: ${error.message}`,
+        );
+    }
 
     res.status(200).json(
         new ApiResponse(200, null, "Password reset email sent successfully"),
@@ -304,7 +349,7 @@ const logout = asyncHandler(async (req, res) => {
         .clearCookie("token", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         })
         .json(new ApiResponse(200, null, "Logged out successfully"));
 });
