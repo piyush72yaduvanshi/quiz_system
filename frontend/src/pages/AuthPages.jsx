@@ -92,7 +92,8 @@ export const LoginPage = () => {
     const [showPass, setShowPass] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    const from = location.state?.from?.pathname || "/dashboard";
+    const rawFrom = location.state?.from?.pathname || "/dashboard";
+    const from = rawFrom.startsWith("/attempts/") ? "/dashboard" : rawFrom;
 
     const handleSubmit = async (e) => {
         e.preventDefault();

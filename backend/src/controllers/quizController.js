@@ -76,9 +76,11 @@ const validateQuestions = (questions = []) => {
 const canManageQuiz = (quiz, user) => {
     if (!user) return false;
     if (user.role === "admin") return true;
+    const ownerId = quiz.createdBy?._id || quiz.createdBy;
     if (
         user.role === "mentor" &&
-        quiz.createdBy.toString() === user._id.toString()
+        ownerId &&
+        ownerId.toString() === user._id.toString()
     ) {
         return true;
     }

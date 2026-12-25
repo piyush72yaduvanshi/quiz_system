@@ -2,27 +2,34 @@ import nodemailer from "nodemailer";
 import Mailgen from "mailgen";
 
 const createTransporter = () => {
-    return nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: process.env.SMTP_PORT,
+    const config = {
+        host: process.env.SMTP_HOST || "localhost",
+        port: Number(process.env.SMTP_PORT) || 1025,
         secure: process.env.SMTP_SECURE === "true",
-        auth: {
+    };
+
+    if (process.env.SMTP_EMAIL && process.env.SMTP_PASSWORD) {
+        config.auth = {
             user: process.env.SMTP_EMAIL,
             pass: process.env.SMTP_PASSWORD,
-        },
-    });
+        };
+    }
+
+    return nodemailer.createTransport(config);
 };
 
-const mailGenerator = new Mailgen({
-    theme: "default",
-    product: {
-        name: "Quiz System",
-        link: process.env.CLIENT_URL || "http://localhost:3000",
-        logo: process.env.LOGO_URL,
-        logoHeight: "50px",
-        copyright: `Copyright © ${new Date().getFullYear()} Quiz System. All rights reserved.`,
-    },
-});
+const getMailGenerator = () =>
+    new Mailgen({
+        theme: "default",
+        product: {
+            name: "QuizMaster",
+            link: process.env.CLIENT_URL || "http://localhost:5173",
+            copyright: `Copyright © ${new Date().getFullYear()} QuizMaster. All rights reserved.`,
+        },
+    });
+
+const getFromAddress = () =>
+    `"QuizMaster" <${process.env.SMTP_EMAIL || "noreply@quizsystem.edu"}>`;
 
 export const sendOTPEmail = async (email, name, otp) => {
     try {
@@ -67,14 +74,15 @@ export const sendOTPEmail = async (email, name, otp) => {
             },
         };
 
+        const mailGenerator = getMailGenerator();
         const emailBody = mailGenerator.generate(emailContent);
         const emailText = mailGenerator.generatePlaintext(emailContent);
 
         // Send email
         const mailOptions = {
-            from: `"Quiz System" <${process.env.SMTP_EMAIL}>`,
+            from: getFromAddress(),
             to: email,
-            subject: "Verify Your Email - Quiz System",
+            subject: "Verify Your Email - QuizMaster",
             text: emailText,
             html: emailBody,
         };
@@ -126,13 +134,14 @@ export const sendWelcomeEmail = async (email, name) => {
             },
         };
 
+        const mailGenerator = getMailGenerator();
         const emailBody = mailGenerator.generate(emailContent);
         const emailText = mailGenerator.generatePlaintext(emailContent);
 
         const mailOptions = {
-            from: `"Quiz System" <${process.env.SMTP_EMAIL}>`,
+            from: getFromAddress(),
             to: email,
-            subject: "Welcome to Quiz System! 🎉",
+            subject: "Welcome to QuizMaster!",
             text: emailText,
             html: emailBody,
         };
@@ -171,13 +180,14 @@ export const sendPasswordResetEmail = async (email, name, resetToken) => {
             },
         };
 
+        const mailGenerator = getMailGenerator();
         const emailBody = mailGenerator.generate(emailContent);
         const emailText = mailGenerator.generatePlaintext(emailContent);
 
         const mailOptions = {
-            from: `"Quiz System" <${process.env.SMTP_EMAIL}>`,
+            from: getFromAddress(),
             to: email,
-            subject: "Password Reset - Quiz System",
+            subject: "Password Reset - QuizMaster",
             text: emailText,
             html: emailBody,
         };
